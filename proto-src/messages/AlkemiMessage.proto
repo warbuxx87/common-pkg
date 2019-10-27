@@ -16,8 +16,8 @@ import "messages/PriceUpdate.proto";
 message AlkemiMessage {
 
     string UUID = 1;
-    string ACCESS_UUID = 2;
-    string ACCESS_TOKEN = 3;
+    string Access_UUID = 2;
+    string Access_Token = 3;
     Timestamp SentTime = 4;
     consts.MessageType MessageType = 5;
     bool FromDataRelay = 6;
