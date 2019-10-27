@@ -4,7 +4,7 @@
 package messages
 
 import (
-	consts "consts"
+	consts "bitbucket.org/project-alkemi/common-pkg/gen/consts"
 	fmt "fmt"
 	proto "github.com/golang/protobuf/proto"
 	math "math"
