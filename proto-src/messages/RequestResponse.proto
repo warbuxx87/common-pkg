@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package messages;
+
+message RequestResponse {
+    string UUID = 1;
+    bool Success = 2;
+    string ErrorStr = 3;
+}

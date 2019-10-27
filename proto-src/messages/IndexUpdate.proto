@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package messages;
+
+import "messages/Timestamp.proto";
+
+message IndexUpdate {
+
+    string UUID = 1;
+    Timestamp SentTime = 2;
+    string BaseAsset = 3;
+    string SecondaryAsset = 4;
+    float Price = 5;
+    Timestamp ExecutionDelay = 6;
+}

@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package consts;
+
+enum MessageType {
+    REQUEST_RESPONSE = 0;
+    CONTAINER_ORDER_FILLED = 1;
+    DATA_CHANNEL = 2;
+    INDEX_UPDATE = 3;
+    ORDER_BOOK = 4;
+    ORDER_BOOK_ENTRY = 5;
+    ORDER_FILLED = 6;
+    PRICE_UPDATE = 7;
+}

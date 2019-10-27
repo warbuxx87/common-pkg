@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package services;
+
+import "messages/Empty.proto";
+import "messages/AlkemiMessage.proto";
+import "messages/RequestResponse.proto";
+
+service DataRelayService {
+
+    rpc ReceiveAllData (messages.Empty) returns (stream messages.AlkemiMessage) {
+    }
+
+    rpc SendData (messages.AlkemiMessage) returns (messages.RequestResponse) {
+    }
+}

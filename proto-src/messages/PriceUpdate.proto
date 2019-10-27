@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package messages;
+
+import "messages/Timestamp.proto";
+
+message PriceUpdate {
+    string UUID = 1;
+    Timestamp UpdateTime = 2;
+    string BaseAsset = 3;
+    string SecondaryAsset = 4;
+    float Price = 5;
+}

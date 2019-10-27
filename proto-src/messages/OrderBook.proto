@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package messages;
+
+import "messages/Timestamp.proto";
+
+message OrderBookEntry {
+    float Price = 1;
+    float Amount = 2;
+}
+
+message OrderBook {
+
+    Timestamp LastUpdate = 1;
+    string BaseAsset = 2;
+    string SecondaryAsset = 3;
+    repeated OrderBookEntry Bids = 4;
+    repeated OrderBookEntry Asks = 5;
+
+}

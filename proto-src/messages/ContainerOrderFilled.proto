@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package messages;
+
+import "messages/Timestamp.proto";
+
+message ContainerOrderFilled {
+
+    string OrderId = 1;
+    string ContainerUUID = 2;
+
+    Timestamp UpdateTime = 3;
+
+    string BaseAsset = 4;
+    string SecondaryAsset = 5;
+
+    float Price = 6;
+    float Amount = 7;
+
+    bool IsSimulated = 8;
+    bool IsBuy = 9;
+}
