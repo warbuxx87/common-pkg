@@ -11,4 +11,6 @@ enum MessageType {
     ORDER_BOOK_ENTRY = 5;
     ORDER_FILLED = 6;
     PRICE_UPDATE = 7;
+
+    AUTHORIZATION = 99;
 }

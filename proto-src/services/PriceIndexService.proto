@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package services;
+
+import "messages/AlkemiMessage.proto";
+import "messages/RequestResponse.proto";
+
+service PriceIndexService {
+
+    rpc ReceivePriceFeed (messages.AlkemiMessage) returns (stream messages.AlkemiMessage) {
+    }
+
+    rpc SubmitPriceUpdate (messages.AlkemiMessage) returns (messages.RequestResponse) {
+    }
+
+    rpc SubmitOrderFilled (messages.AlkemiMessage) returns (messages.RequestResponse) {
+    }
+}
