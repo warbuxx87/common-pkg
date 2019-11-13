@@ -11,6 +11,9 @@ service DataRelayService {
     rpc ReceiveAllData (messages.Empty) returns (stream messages.AlkemiMessage) {
     }
 
+    rpc ReceiveAlkemiCompletedOrders (messages.Empty) returns (stream messages.AlkemiMessage) {
+    }
+
     rpc SendData (messages.AlkemiMessage) returns (messages.RequestResponse) {
     }
 }

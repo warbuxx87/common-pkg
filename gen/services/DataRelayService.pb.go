@@ -28,18 +28,20 @@ const _ = proto.ProtoPackageIsVersion3 // please upgrade the proto package
 func init() { proto.RegisterFile("services/DataRelayService.proto", fileDescriptor_47d208448e557c53) }
 
 var fileDescriptor_47d208448e557c53 = []byte{
-	// 175 bytes of a gzipped FileDescriptorProto
+	// 200 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xe2, 0x92, 0x2f, 0x4e, 0x2d, 0x2a,
 	0xcb, 0x4c, 0x4e, 0x2d, 0xd6, 0x77, 0x49, 0x2c, 0x49, 0x0c, 0x4a, 0xcd, 0x49, 0xac, 0x0c, 0x86,
 	0x88, 0xe8, 0x15, 0x14, 0xe5, 0x97, 0xe4, 0x0b, 0x71, 0xc0, 0x14, 0x48, 0x89, 0xe4, 0xa6, 0x16,
 	0x17, 0x27, 0xa6, 0xa7, 0x16, 0xeb, 0xbb, 0xe6, 0x16, 0x94, 0x54, 0x42, 0xe4, 0xa5, 0x64, 0xe0,
 	0xa2, 0x8e, 0x39, 0xd9, 0xa9, 0xb9, 0x99, 0xbe, 0x10, 0x2e, 0x54, 0x56, 0x0e, 0x2e, 0x1b, 0x94,
-	0x5a, 0x58, 0x9a, 0x5a, 0x5c, 0x12, 0x94, 0x5a, 0x5c, 0x90, 0x9f, 0x57, 0x0c, 0x95, 0x37, 0x9a,
-	0xc2, 0xc8, 0x25, 0x80, 0x6e, 0xb1, 0x90, 0x1d, 0x17, 0x5f, 0x50, 0x6a, 0x72, 0x6a, 0x66, 0x59,
+	0x5a, 0x58, 0x9a, 0x5a, 0x5c, 0x12, 0x94, 0x5a, 0x5c, 0x90, 0x9f, 0x57, 0x0c, 0x95, 0x37, 0x7a,
+	0xc4, 0xc8, 0x25, 0x80, 0x6e, 0xb1, 0x90, 0x1d, 0x17, 0x5f, 0x50, 0x6a, 0x72, 0x6a, 0x66, 0x59,
 	0xaa, 0x63, 0x4e, 0x0e, 0x48, 0x56, 0x88, 0x5f, 0x0f, 0x66, 0x8e, 0x1e, 0xd8, 0x6e, 0x29, 0x71,
-	0x84, 0x00, 0x8a, 0xb5, 0x4a, 0x0c, 0x06, 0x8c, 0x42, 0x0e, 0x5c, 0x1c, 0xc1, 0xa9, 0x79, 0x29,
-	0x60, 0x9d, 0xb8, 0x14, 0x4a, 0x49, 0x22, 0x24, 0xd0, 0x9c, 0xa6, 0xc4, 0x90, 0xc4, 0x06, 0x76,
-	0x9d, 0x31, 0x20, 0x00, 0x00, 0xff, 0xff, 0x2a, 0x80, 0x90, 0x57, 0x1e, 0x01, 0x00, 0x00,
+	0x84, 0x00, 0x8a, 0xb5, 0x4a, 0x0c, 0x06, 0x8c, 0x42, 0x3e, 0x5c, 0x32, 0x70, 0xfd, 0x20, 0x39,
+	0xe7, 0xfc, 0xdc, 0x82, 0x9c, 0xd4, 0x92, 0xd4, 0x14, 0xff, 0xa2, 0x94, 0xd4, 0xa2, 0x62, 0x12,
+	0x4d, 0x73, 0xe0, 0xe2, 0x08, 0x4e, 0xcd, 0x4b, 0x01, 0xbb, 0x03, 0x97, 0x42, 0x29, 0x49, 0x84,
+	0x04, 0x9a, 0x47, 0x95, 0x18, 0x92, 0xd8, 0xc0, 0x7e, 0x35, 0x06, 0x04, 0x00, 0x00, 0xff, 0xff,
+	0x08, 0xc9, 0xef, 0x38, 0x6c, 0x01, 0x00, 0x00,
 }
 
 // Reference imports to suppress errors if they are not otherwise used.
@@ -55,6 +57,7 @@ const _ = grpc.SupportPackageIsVersion4
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://godoc.org/google.golang.org/grpc#ClientConn.NewStream.
 type DataRelayServiceClient interface {
 	ReceiveAllData(ctx context.Context, in *messages.Empty, opts ...grpc.CallOption) (DataRelayService_ReceiveAllDataClient, error)
+	ReceiveAlkemiCompletedOrders(ctx context.Context, in *messages.Empty, opts ...grpc.CallOption) (DataRelayService_ReceiveAlkemiCompletedOrdersClient, error)
 	SendData(ctx context.Context, in *messages.AlkemiMessage, opts ...grpc.CallOption) (*messages.RequestResponse, error)
 }
 
@@ -98,6 +101,38 @@ func (x *dataRelayServiceReceiveAllDataClient) Recv() (*messages.AlkemiMessage, 
 	return m, nil
 }
 
+func (c *dataRelayServiceClient) ReceiveAlkemiCompletedOrders(ctx context.Context, in *messages.Empty, opts ...grpc.CallOption) (DataRelayService_ReceiveAlkemiCompletedOrdersClient, error) {
+	stream, err := c.cc.NewStream(ctx, &_DataRelayService_serviceDesc.Streams[1], "/services.DataRelayService/ReceiveAlkemiCompletedOrders", opts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &dataRelayServiceReceiveAlkemiCompletedOrdersClient{stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+type DataRelayService_ReceiveAlkemiCompletedOrdersClient interface {
+	Recv() (*messages.AlkemiMessage, error)
+	grpc.ClientStream
+}
+
+type dataRelayServiceReceiveAlkemiCompletedOrdersClient struct {
+	grpc.ClientStream
+}
+
+func (x *dataRelayServiceReceiveAlkemiCompletedOrdersClient) Recv() (*messages.AlkemiMessage, error) {
+	m := new(messages.AlkemiMessage)
+	if err := x.ClientStream.RecvMsg(m); err != nil {
+		return nil, err
+	}
+	return m, nil
+}
+
 func (c *dataRelayServiceClient) SendData(ctx context.Context, in *messages.AlkemiMessage, opts ...grpc.CallOption) (*messages.RequestResponse, error) {
 	out := new(messages.RequestResponse)
 	err := c.cc.Invoke(ctx, "/services.DataRelayService/SendData", in, out, opts...)
@@ -110,6 +145,7 @@ func (c *dataRelayServiceClient) SendData(ctx context.Context, in *messages.Alke
 // DataRelayServiceServer is the server API for DataRelayService service.
 type DataRelayServiceServer interface {
 	ReceiveAllData(*messages.Empty, DataRelayService_ReceiveAllDataServer) error
+	ReceiveAlkemiCompletedOrders(*messages.Empty, DataRelayService_ReceiveAlkemiCompletedOrdersServer) error
 	SendData(context.Context, *messages.AlkemiMessage) (*messages.RequestResponse, error)
 }
 
@@ -119,6 +155,9 @@ type UnimplementedDataRelayServiceServer struct {
 
 func (*UnimplementedDataRelayServiceServer) ReceiveAllData(req *messages.Empty, srv DataRelayService_ReceiveAllDataServer) error {
 	return status.Errorf(codes.Unimplemented, "method ReceiveAllData not implemented")
+}
+func (*UnimplementedDataRelayServiceServer) ReceiveAlkemiCompletedOrders(req *messages.Empty, srv DataRelayService_ReceiveAlkemiCompletedOrdersServer) error {
+	return status.Errorf(codes.Unimplemented, "method ReceiveAlkemiCompletedOrders not implemented")
 }
 func (*UnimplementedDataRelayServiceServer) SendData(ctx context.Context, req *messages.AlkemiMessage) (*messages.RequestResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendData not implemented")
@@ -146,6 +185,27 @@ type dataRelayServiceReceiveAllDataServer struct {
 }
 
 func (x *dataRelayServiceReceiveAllDataServer) Send(m *messages.AlkemiMessage) error {
+	return x.ServerStream.SendMsg(m)
+}
+
+func _DataRelayService_ReceiveAlkemiCompletedOrders_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(messages.Empty)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(DataRelayServiceServer).ReceiveAlkemiCompletedOrders(m, &dataRelayServiceReceiveAlkemiCompletedOrdersServer{stream})
+}
+
+type DataRelayService_ReceiveAlkemiCompletedOrdersServer interface {
+	Send(*messages.AlkemiMessage) error
+	grpc.ServerStream
+}
+
+type dataRelayServiceReceiveAlkemiCompletedOrdersServer struct {
+	grpc.ServerStream
+}
+
+func (x *dataRelayServiceReceiveAlkemiCompletedOrdersServer) Send(m *messages.AlkemiMessage) error {
 	return x.ServerStream.SendMsg(m)
 }
 
@@ -180,6 +240,11 @@ var _DataRelayService_serviceDesc = grpc.ServiceDesc{
 		{
 			StreamName:    "ReceiveAllData",
 			Handler:       _DataRelayService_ReceiveAllData_Handler,
+			ServerStreams: true,
+		},
+		{
+			StreamName:    "ReceiveAlkemiCompletedOrders",
+			Handler:       _DataRelayService_ReceiveAlkemiCompletedOrders_Handler,
 			ServerStreams: true,
 		},
 	},
